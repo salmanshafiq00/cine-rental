@@ -1,1 +1,13 @@
-@import 'tailwindcss'
+@import 'tailwindcss';
+
+@layer components {
+  .container {
+    @apply bg-center p-[1.5rem];
+  }
+}
+
+@theme {
+  --container-conter: true;
+  --container-padding: 1.25rem;
+  --color-primary: #00D991;
+}
