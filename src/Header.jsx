@@ -34,7 +34,7 @@ function Header() {
               className="bg-primary/20 dark:bg-primary/[7%] rounded-lg backdrop-blur-[2px] p-1 inline-block hover:bg-primary/30 dark:hover:bg-primary/[10%] transition-colors"
               aria-label="Toggle theme"
             >
-              <img src={isDarkMode ? Moon : Sun} width="24" height="24" alt="Theme toggle" />
+              <img src={isDarkMode ? Sun : Moon} width="24" height="24" alt="Theme toggle" />
             </button>
           </li>
           <li>
