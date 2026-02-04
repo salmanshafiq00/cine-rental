@@ -1,14 +1,20 @@
 import { useContext, useState } from 'react';
 import Moon from './assets/icons/moon.svg';
+import Sun from './assets/icons/sun.svg';
 import Logo from './assets/logo.svg';
 import Ring from './assets/ring.svg';
 import ShoppingCart from './assets/shopping-cart.svg';
 import CartDetail from './cine/CartDetail';
-import { MovieContext } from './context';
+import { MovieContext, ThemeContext } from './context';
 
 function Header() {
   const [showCart, setShowCart] = useState(false);
   const { cartData } = useContext(MovieContext);
+  const { isDarkMode, setIsDarkMode } = useContext(ThemeContext);
+
+  const toggleTheme = () => {
+    setIsDarkMode(!isDarkMode);
+  };
   return (
     <header>
       {
@@ -26,9 +32,13 @@ function Header() {
             </a>
           </li>
           <li>
-            <a className="bg-primary/20 dark:bg-primary/[7%] rounded-lg backdrop-blur-[2px] p-1 inline-block" href="#">
-              <img src={Moon} width="24" height="24" alt="" />
-            </a>
+            <button 
+              onClick={toggleTheme}
+              className="bg-primary/20 dark:bg-primary/[7%] rounded-lg backdrop-blur-[2px] p-1 inline-block hover:bg-primary/30 dark:hover:bg-primary/[10%] transition-colors" 
+              aria-label="Toggle theme"
+            >
+              <img src={isDarkMode ? Moon : Sun} width="24" height="24" alt="Theme toggle" />
+            </button>
           </li>
           <li>
             <a onClick={() => setShowCart(true)} className="bg-primary/20 dark:bg-primary/[7%] rounded-lg backdrop-blur-[2px] p-1 inline-block" href="#">
