@@ -12,9 +12,6 @@ function Header() {
   const { cartData } = useContext(MovieContext);
   const { isDarkMode, setIsDarkMode } = useContext(ThemeContext);
 
-  const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
-  };
   return (
     <header>
       {
@@ -32,9 +29,9 @@ function Header() {
             </a>
           </li>
           <li>
-            <button 
-              onClick={toggleTheme}
-              className="bg-primary/20 dark:bg-primary/[7%] rounded-lg backdrop-blur-[2px] p-1 inline-block hover:bg-primary/30 dark:hover:bg-primary/[10%] transition-colors" 
+            <button
+              onClick={() => setIsDarkMode(!isDarkMode)}
+              className="bg-primary/20 dark:bg-primary/[7%] rounded-lg backdrop-blur-[2px] p-1 inline-block hover:bg-primary/30 dark:hover:bg-primary/[10%] transition-colors"
               aria-label="Toggle theme"
             >
               <img src={isDarkMode ? Moon : Sun} width="24" height="24" alt="Theme toggle" />

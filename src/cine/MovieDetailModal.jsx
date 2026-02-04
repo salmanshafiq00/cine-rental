@@ -20,12 +20,12 @@ function MovieDetailModal({ movie, onAddToCart, onClose }) {
           />
           <div className="p-5 lg:p-11">
             <div className="">
-              <h2 className="text-3xl lg:text-[50px] mb-2 font-bold">{movie.title}</h2>
+              <h2 className="text-3xl lg:text-[50px] mb-2 font-bold text-black dark:text-white">{movie.title}</h2>
               <span
                 className="block text-base text-[#9fa0a4] dark:text-[#575A6E] my-3">{movie.genre}</span>
               <div></div>
             </div>
-            <p className="text-sm lg:text-base mb-8 lg:mb-16">
+            <p className="text-sm lg:text-base mb-8 lg:mb-16 text-black dark:text-gray-300">
               {movie.description}
             </p>
             <div className="grid lg:grid-cols-2 gap-2">
@@ -38,7 +38,7 @@ function MovieDetailModal({ movie, onAddToCart, onClose }) {
                 <span>${movie.price} | Add to Cart</span>
               </a>
               <a
-                className="border border-[#74766F] rounded-lg py-2 px-5 flex items-center justify-center gap-2 text-[#6F6F6F] dark:text-gray-200 font-semibold text-sm"
+                className="border border-[#74766F] dark:border-gray-600 rounded-lg py-2 px-5 flex items-center justify-center gap-2 text-[#6F6F6F] dark:text-gray-200 font-semibold text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                 href="#"
                 onClick={() => onClose(false)}
               >
