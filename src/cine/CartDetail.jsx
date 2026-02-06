@@ -1,14 +1,16 @@
 import { useContext } from 'react';
+import { toast } from "react-toastify";
 import CheckoutImg from '../assets/icons/checkout.svg';
 import { MovieContext } from '../context';
 import CartItem from './CartItem';
 
 function CartDetail({ onClose }) {
-  const { cartData, setCartData } = useContext(MovieContext);
+  const { state, dispatch } = useContext(MovieContext);
 
   const handleRemoveItem = (itemId) => {
-    const updatedCart = cartData.filter((item) => item.id !== itemId);
-    setCartData(updatedCart);
+    dispatch({ type: "REMOVE_FROM_CART", payload: itemId });
+
+    toast.info("Movie removed from cart!");
   }
 
   return (
@@ -26,12 +28,12 @@ function CartDetail({ onClose }) {
             className="space-y-8 lg:space-y-12 max-h-[450px] overflow-auto mb-10 lg:mb-14"
           >
             {
-              cartData?.length === 0 && (
+              state.cartItems?.length === 0 && (
                 <p className="text-center text-[#575A6E]">Your cart is empty.</p>
               )
             }
             {
-              cartData.length > 0 && cartData.map((item) => (
+              state.cartItems.length > 0 && state.cartItems.map((item) => (
                 <CartItem key={item.id} item={item} onRemove={handleRemoveItem} />
               ))
             }

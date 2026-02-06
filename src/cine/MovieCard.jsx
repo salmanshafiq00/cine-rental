@@ -1,4 +1,5 @@
 import { useContext, useState } from 'react';
+import { toast } from "react-toastify";
 import TagImg from '../assets/tag.svg';
 import { MovieContext } from '../context';
 import { getImgUrl } from "../utils/cine-utility";
@@ -7,15 +8,23 @@ import Rating from "./Rating";
 
 function MovieCard({ movie }) {
   const [showModal, setShowModal] = useState(false);
-  const { cartData, setCartData } = useContext(MovieContext);
+  const { state, dispatch } = useContext(MovieContext);
 
   const handleAddToCart = (event, movie) => {
     event.stopPropagation();
-    const isAlreadyExisted = cartData?.find((item) => item.id === movie.id);
-    if (!isAlreadyExisted) {
-      setCartData([...cartData, movie]);
+
+    const exists = state.cartItems.some(x => x.id === movie.id);
+
+    if (exists) {
+      toast.info("Movie already in cart!");
+      return;
     }
+
+    dispatch({ type: "ADD_TO_CART", payload: movie });
+
+    toast.success(`Movie ${movie.title} added to cart!`);
   }
+
   return (
     <>
       {showModal && <MovieDetailModal movie={movie} onAddToCart={handleAddToCart} onClose={() => setShowModal(false)} />}

@@ -9,13 +9,13 @@ import { MovieContext, ThemeContext } from './context';
 
 function Header() {
   const [showCart, setShowCart] = useState(false);
-  const { cartData } = useContext(MovieContext);
+  const { state } = useContext(MovieContext);
   const { isDarkMode, setIsDarkMode } = useContext(ThemeContext);
 
   return (
     <header>
       {
-        showCart && <CartDetail cartData={cartData} onClose={() => setShowCart(false)} />
+        showCart && <CartDetail cartItems={state.cartItems} onClose={() => setShowCart(false)} />
       }
       <nav className="container flex items-center justify-between space-x-10 py-6">
         <a href="index.html">
@@ -41,9 +41,9 @@ function Header() {
             <a onClick={() => setShowCart(true)} className="bg-primary/20 dark:bg-primary/[7%] rounded-lg backdrop-blur-[2px] p-1 inline-block" href="#">
               <img src={ShoppingCart} width="24" height="24" alt="" />
               {
-                cartData?.length > 0 && (
+                state.cartItems?.length > 0 && (
                   <span className="bg-[#FF6B00] text-white text-xs font-semibold leading-none rounded-full w-5 h-5 flex items-center justify-center absolute -top-2 -right-2">
-                    {cartData.length}
+                    {state.cartItems.length}
                   </span>
                 )
               }
